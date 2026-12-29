@@ -1,0 +1,66 @@
+{
+  "id": "3333ua.apple-podcasts",
+  "name": "Apple Podcasts",
+  "version": "1.0.0",
+  "description": "Listen to Apple Podcasts in YesPlayMusic: browse charts & categories, search shows and episodes, sign in with your Apple Account to sync followed shows, saved episodes, and Up Next.",
+  "author": "3333uA",
+  "repository": "https://github.com/3333uA/ypm-plugin-apple-podcasts",
+  "icon": "icon.png",
+  "minAppVersion": "3.0.0",
+  "main": "index.mjs",
+  "playback": "stream",
+  "searchKinds": ["tracks", "albums", "artists"],
+  "permissions": {
+    "network": [
+      "podcasts.apple.com",
+      "amp-api.podcasts.apple.com"
+    ]
+  },
+  "settings": [
+    {
+      "key": "storefront",
+      "label": "Storefront",
+      "help": "Default Apple Podcasts region. Follows your signed-in Apple Account when set to Auto.",
+      "type": "select",
+      "options": [
+        { "value": "auto", "label": "Follow Apple Account (default)" },
+        { "value": "cn", "label": "China mainland (CN)" },
+        { "value": "us", "label": "United States (US)" },
+        { "value": "tw", "label": "Taiwan (TW)" },
+        { "value": "hk", "label": "Hong Kong (HK)" },
+        { "value": "jp", "label": "Japan (JP)" },
+        { "value": "gb", "label": "United Kingdom (GB)" },
+        { "value": "ca", "label": "Canada (CA)" },
+        { "value": "au", "label": "Australia (AU)" },
+        { "value": "sg", "label": "Singapore (SG)" },
+        { "value": "kr", "label": "South Korea (KR)" },
+        { "value": "de", "label": "Germany (DE)" },
+        { "value": "fr", "label": "France (FR)" }
+      ]
+    },
+    {
+      "key": "episodeLimit",
+      "label": "Max episodes per show",
+      "help": "Number of latest episodes to load when opening a podcast show.",
+      "type": "select",
+      "options": [
+        { "value": "50", "label": "50 episodes" },
+        { "value": "100", "label": "100 episodes (default)" },
+        { "value": "200", "label": "200 episodes" }
+      ]
+    },
+    {
+      "key": "syncPlayback",
+      "label": "Sync played status",
+      "type": "boolean",
+      "help": "Report completed episodes back to your Apple Podcasts account."
+    },
+    {
+      "key": "mediaUserToken",
+      "label": "Manual media-user-token (optional)",
+      "type": "password",
+      "help": "Fallback only if the built-in web sign-in window is unavailable (e.g. Linux without WebKitGTK or passkey login). Copy the media-user-token cookie from podcasts.apple.com.",
+      "link": "https://podcasts.apple.com/"
+    }
+  ]
+}
